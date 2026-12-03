@@ -1,0 +1,180 @@
+﻿using System.Text;
+namespace EDD_ListaEnlazada
+{
+    public class MiListaEnlazada
+    {
+        // 1. Agregar al final de la lista (O(1))
+        public void Agregar(int dato)
+        {
+            Nodo nuevo = new Nodo(dato);
+
+            if (EstaVacia)
+            {
+                _inicio = nuevo;
+                _fin = nuevo;
+            }
+            else
+            {
+                _fin!.Siguiente = nuevo;
+                _fin = nuevo;
+            }
+            _cantidad++;
+        }
+
+        // 2. Insertar en una posición específica (base 0)
+        public bool Insertar(int dato, int posicion)
+        {
+            if (posicion < 0 || posicion > _cantidad)
+                return false;
+
+            if (posicion == 0)
+            {
+                Nodo nuevo = new Nodo(dato);
+                nuevo.Siguiente = _inicio;
+                _inicio = nuevo;
+                if (_fin == null)
+                    _fin = nuevo;
+                _cantidad++;
+                return true;
+            }
+
+            if (posicion == _cantidad)
+            {
+                Agregar(dato);
+                return true;
+            }
+
+            Nodo actual = _inicio!;
+            for (int i = 0; i < posicion - 1; i++)
+            {
+                actual = actual.Siguiente!;
+            }
+
+            Nodo nodoInsertar = new Nodo(dato);
+            nodoInsertar.Siguiente = actual.Siguiente;
+            actual.Siguiente = nodoInsertar;
+            _cantidad++;
+            return true;
+        }
+
+        // 3A. Eliminar por posición (base 0)
+        public bool EliminarPorPosicion(int posicion)
+        {
+            if (EstaVacia || posicion < 0 || posicion >= _cantidad)
+                return false;
+
+            if (posicion == 0)
+            {
+                _inicio = _inicio!.Siguiente;
+                if (_inicio == null)
+                    _fin = null;
+                _cantidad--;
+                return true;
+            }
+
+            Nodo actual = _inicio!;
+            for (int i = 0; i < posicion - 1; i++)
+            {
+                actual = actual.Siguiente!;
+            }
+
+            actual.Siguiente = actual.Siguiente!.Siguiente;
+            if (actual.Siguiente == null)
+                _fin = actual;
+
+            _cantidad--;
+            return true;
+        }
+
+        // 3B. Eliminar por valor (elimina la primera aparición)
+        public bool EliminarPorValor(int valor)
+        {
+            if (EstaVacia)
+                return false;
+
+            if (_inicio!.Dato == valor)
+            {
+                _inicio = _inicio.Siguiente;
+                if (_inicio == null)
+                    _fin = null;
+                _cantidad--;
+                return true;
+            }
+
+            Nodo actual = _inicio;
+            while (actual.Siguiente != null && actual.Siguiente.Dato != valor)
+            {
+                actual = actual.Siguiente;
+            }
+
+            if (actual.Siguiente == null)
+                return false; // No se encontró el valor
+
+            actual.Siguiente = actual.Siguiente.Siguiente;
+            if (actual.Siguiente == null)
+                _fin = actual;
+
+            _cantidad--;
+            return true;
+        }
+
+        // 4. Cambiar el valor en una posición determinada
+        public bool Cambiar(int posicion, int nuevoValor)
+        {
+            if (EstaVacia || posicion < 0 || posicion >= _cantidad)
+                return false;
+
+            Nodo actual = _inicio!;
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente!;
+            }
+
+            actual.Dato = nuevoValor;
+            return true;
+        }
+
+        // 5. Llenar automáticamente con valores aleatorios
+        public void Llenar(int cantidadElementos, int min = 1, int max = 100000)
+        {
+            Random rnd = new Random();
+            for (int i = 0; i < cantidadElementos; i++)
+            {
+                Agregar(rnd.Next(min, max + 1));
+            }
+        }
+
+        // 6. Mostrar el contenido completo de la lista
+        public override string ToString()
+        {
+            if (EstaVacia)
+                return "La lista está vacía.";
+
+            StringBuilder sb = new StringBuilder();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                sb.Append(actual.Dato);
+                if (actual.Siguiente != null)
+                    sb.Append(" -> ");
+                actual = actual.Siguiente;
+            }
+
+            return sb.ToString();
+        }
+        private Nodo? _inicio;
+        private Nodo? _fin;
+        private int _cantidad;
+
+        public bool EstaVacia => _inicio == null;
+        public int Cantidad => _cantidad;
+
+        public MiListaEnlazada()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+    }
+}
