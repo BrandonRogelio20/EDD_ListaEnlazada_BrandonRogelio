@@ -1,8 +1,23 @@
 ﻿using System.Text;
+
 namespace EDD_ListaEnlazada
 {
     public class MiListaEnlazada
     {
+        private Nodo? _inicio;
+        private Nodo? _fin;
+        private int _cantidad;
+
+        public bool EstaVacia => _inicio == null;
+        public int Cantidad => _cantidad;
+
+        public MiListaEnlazada()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+
         // 1. Agregar al final de la lista (O(1))
         public void Agregar(int dato)
         {
@@ -108,7 +123,7 @@ namespace EDD_ListaEnlazada
             }
 
             if (actual.Siguiente == null)
-                return false; // No se encontró el valor
+                return false;
 
             actual.Siguiente = actual.Siguiente.Siguiente;
             if (actual.Siguiente == null)
@@ -163,18 +178,58 @@ namespace EDD_ListaEnlazada
 
             return sb.ToString();
         }
-        private Nodo? _inicio;
-        private Nodo? _fin;
-        private int _cantidad;
 
-        public bool EstaVacia => _inicio == null;
-        public int Cantidad => _cantidad;
-
-        public MiListaEnlazada()
+        // 7. Determina si un número es par
+        public bool EsPar(int numero)
         {
-            _inicio = null;
-            _fin = null;
-            _cantidad = 0;
+            return numero % 2 == 0;
+        }
+
+        // 8. Determina si un número es primo (optimizado hasta raíz cuadrada)
+        public bool EsPrimo(int numero)
+        {
+            if (numero <= 1) return false;
+            if (numero == 2) return true;
+            if (numero % 2 == 0) return false;
+
+            for (int i = 3; i * i <= numero; i += 2)
+            {
+                if (numero % i == 0)
+                    return false;
+            }
+            return true;
+        }
+
+        // 9. Devuelve todos los números pares en una nueva lista enlazada
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+
+        // 10. Devuelve todos los números primos en una nueva lista enlazada
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+
+                actual = actual.Siguiente;
+            }
+            return primos;
         }
     }
 }

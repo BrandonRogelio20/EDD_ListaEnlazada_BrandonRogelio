@@ -1,10 +1,9 @@
-﻿
-using EDD_ListaEnlazada;
+﻿using EDD_ListaEnlazada;
 
 MiListaEnlazada lista = new MiListaEnlazada();
 int opcion = 0;
 
-do
+while (opcion != 15)
 {
     Console.Clear();
     Console.WriteLine("=== MENÚ LISTA ENLAZADA SIMPLE ===");
@@ -40,46 +39,74 @@ do
             if (int.TryParse(Console.ReadLine(), out int datoAgregar))
             {
                 lista.Agregar(datoAgregar);
-                Console.WriteLine("Elemento agregado al final.");
+                Console.WriteLine("Elemento agregado correctamente.");
+            }
+            else
+            {
+                Console.WriteLine("Entrada inválida. Ingresa un solo número entero.");
             }
             break;
 
         case 2:
-            Console.Write("Ingresa el número a insertar: ");
-            int.TryParse(Console.ReadLine(), out int datoInsertar);
+            Console.Write("Ingresa el número entero a insertar: ");
+            bool validoDato = int.TryParse(Console.ReadLine(), out int datoInsertar);
             Console.Write($"Ingresa la posición (0 a {lista.Cantidad}): ");
-            int.TryParse(Console.ReadLine(), out int posInsertar);
+            bool validoPos = int.TryParse(Console.ReadLine(), out int posInsertar);
 
-            if (lista.Insertar(datoInsertar, posInsertar))
+            if (validoDato && validoPos && lista.Insertar(datoInsertar, posInsertar))
                 Console.WriteLine("Elemento insertado correctamente.");
             else
-                Console.WriteLine("Posición inválida.");
+                Console.WriteLine("Error: Datos o posición fuera de rango.");
             break;
 
         case 3:
-            Console.WriteLine("¿Cómo deseas eliminar? (1 = Por Posición, 2 = Por Valor): ");
-            string? tipoElim = Console.ReadLine();
-            if (tipoElim == "1")
+            if (lista.EstaVacia)
             {
-                Console.Write($"Ingresa la posición a eliminar (0 a {lista.Cantidad - 1}): ");
-                int.TryParse(Console.ReadLine(), out int posElim);
-                Console.WriteLine(lista.EliminarPorPosicion(posElim) ? "Eliminado." : "Posición inválida.");
+                Console.WriteLine("La lista está vacía.");
+                break;
             }
-            else if (tipoElim == "2")
+            Console.WriteLine("1. Eliminar por posición");
+            Console.WriteLine("2. Eliminar por valor");
+            Console.Write("Elige método: ");
+            string? subOpcion = Console.ReadLine();
+
+            if (subOpcion == "1")
+            {
+                Console.Write($"Ingresa la posición (0 a {lista.Cantidad - 1}): ");
+                if (int.TryParse(Console.ReadLine(), out int posEliminar) && lista.EliminarPorPosicion(posEliminar))
+                    Console.WriteLine("Nodo eliminado correctamente.");
+                else
+                    Console.WriteLine("Posición inválida.");
+            }
+            else if (subOpcion == "2")
             {
                 Console.Write("Ingresa el valor a eliminar: ");
-                int.TryParse(Console.ReadLine(), out int valElim);
-                Console.WriteLine(lista.EliminarPorValor(valElim) ? "Eliminado." : "Valor no encontrado.");
+                if (int.TryParse(Console.ReadLine(), out int valEliminar) && lista.EliminarPorValor(valEliminar))
+                    Console.WriteLine("Valor eliminado correctamente.");
+                else
+                    Console.WriteLine("El valor no se encontró en la lista.");
+            }
+            else
+            {
+                Console.WriteLine("Opción no válida.");
             }
             break;
 
         case 4:
+            if (lista.EstaVacia)
+            {
+                Console.WriteLine("La lista está vacía.");
+                break;
+            }
             Console.Write($"Ingresa la posición a modificar (0 a {lista.Cantidad - 1}): ");
-            int.TryParse(Console.ReadLine(), out int posCambiar);
-            Console.Write("Ingresa el nuevo valor: ");
-            int.TryParse(Console.ReadLine(), out int nuevoVal);
+            bool vPos = int.TryParse(Console.ReadLine(), out int posCambiar);
+            Console.Write("Ingresa el nuevo valor entero: ");
+            bool vVal = int.TryParse(Console.ReadLine(), out int nuevoVal);
 
-            Console.WriteLine(lista.Cambiar(posCambiar, nuevoVal) ? "Valor actualizado." : "Posición inválida.");
+            if (vPos && vVal && lista.Cambiar(posCambiar, nuevoVal))
+                Console.WriteLine("Valor actualizado correctamente.");
+            else
+                Console.WriteLine("Posición o valor inválido.");
             break;
 
         case 5:
@@ -89,15 +116,29 @@ do
 
         case 6:
             Console.Write("¿Cuántos elementos aleatorios deseas generar?: ");
-            if (int.TryParse(Console.ReadLine(), out int cantLlenar) && cantLlenar > 0)
+            if (int.TryParse(Console.ReadLine(), out int cantAleatorios) && cantAleatorios > 0)
             {
-                lista.Llenar(cantLlenar);
-                Console.WriteLine($"Se agregaron {cantLlenar} elementos aleatorios.");
+                lista.Llenar(cantAleatorios);
+                Console.WriteLine($"Se agregaron {cantAleatorios} elementos aleatorios.");
+            }
+            else
+            {
+                Console.WriteLine("Cantidad inválida.");
             }
             break;
 
         case 7:
+            MiListaEnlazada listaPares = lista.ObtenerPares();
+            Console.WriteLine($"\nNúmeros pares encontrados ({listaPares.Cantidad}):");
+            Console.WriteLine(listaPares.ToString());
+            break;
+
         case 8:
+            MiListaEnlazada listaPrimos = lista.ObtenerPrimos();
+            Console.WriteLine($"\nNúmeros primos encontrados ({listaPrimos.Cantidad}):");
+            Console.WriteLine(listaPrimos.ToString());
+            break;
+
         case 9:
         case 10:
         case 11:
@@ -112,7 +153,7 @@ do
             break;
 
         default:
-            Console.WriteLine("Opción no válida.");
+            Console.WriteLine("Opción fuera de rango (1-15).");
             break;
     }
 
@@ -121,5 +162,4 @@ do
         Console.WriteLine("\nPresiona cualquier tecla para continuar...");
         Console.ReadKey();
     }
-
-} while (opcion != 15);
+}
