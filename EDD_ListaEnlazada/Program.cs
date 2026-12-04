@@ -192,12 +192,38 @@ while (opcion != 15)
             break;
 
         case 12:
-        case 13:
-        case 14:
-            Console.WriteLine("Funcionalidad de ordenamiento en desarrollo (próximo commit)...");
+            if (lista.Cantidad < 2)
+            {
+                Console.WriteLine("Se necesitan al menos 2 elementos para ordenar.");
+                break;
+            }
+            lista.OrdenarBurbuja();
+            Console.WriteLine("Lista ordenada con Burbuja correctamente:");
+            Console.WriteLine(lista.ToString());
             break;
 
-       
+        case 13:
+            if (lista.Cantidad < 2)
+            {
+                Console.WriteLine("Se necesitan al menos 2 elementos para ordenar.");
+                break;
+            }
+            lista.OrdenarSeleccion();
+            Console.WriteLine("Lista ordenada por Selección correctamente:");
+            Console.WriteLine(lista.ToString());
+            break;
+
+        case 14:
+            if (lista.Cantidad < 2)
+            {
+                Console.WriteLine("Se necesitan al menos 2 elementos para ordenar.");
+                break;
+            }
+            lista.OrdenarInsercion();
+            Console.WriteLine("Lista ordenada por Inserción correctamente:");
+            Console.WriteLine(lista.ToString());
+            break;
+
 
         case 15:
             Console.WriteLine("Saliendo del programa...");

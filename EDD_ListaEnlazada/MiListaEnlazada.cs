@@ -285,6 +285,107 @@ namespace EDD_ListaEnlazada
             }
             return posiciones;
         }
+        // 14. Ordenamiento Burbuja (Bubble Sort) ascendente sobre la lista enlazada
+        public void OrdenarBurbuja()
+        {
+            if (_cantidad < 2) return;
+
+            bool huboIntercambio;
+            Nodo? limite = null;
+
+            do
+            {
+                huboIntercambio = false;
+                Nodo actual = _inicio!;
+
+                while (actual.Siguiente != limite)
+                {
+                    if (actual.Dato > actual.Siguiente!.Dato)
+                    {
+                        int temp = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temp;
+                        huboIntercambio = true;
+                    }
+                    actual = actual.Siguiente;
+                }
+                limite = actual;
+            } while (huboIntercambio);
+        }
+
+        // 15. Ordenamiento por Selección (Selection Sort) ascendente sobre la lista enlazada
+        public void OrdenarSeleccion()
+        {
+            if (_cantidad < 2) return;
+
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo minimo = actual;
+                Nodo? explorador = actual.Siguiente;
+
+                while (explorador != null)
+                {
+                    if (explorador.Dato < minimo.Dato)
+                    {
+                        minimo = explorador;
+                    }
+                    explorador = explorador.Siguiente;
+                }
+
+                if (minimo != actual)
+                {
+                    int temp = actual.Dato;
+                    actual.Dato = minimo.Dato;
+                    minimo.Dato = temp;
+                }
+
+                actual = actual.Siguiente;
+            }
+        }
+
+        // 16. Ordenamiento por Inserción (Insertion Sort) reconstruyendo enlaces de nodos
+        public void OrdenarInsercion()
+        {
+            if (_cantidad < 2) return;
+
+            Nodo? listaOrdenada = null;
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo? siguiente = actual.Siguiente;
+
+                if (listaOrdenada == null || actual.Dato < listaOrdenada.Dato)
+                {
+                    actual.Siguiente = listaOrdenada;
+                    listaOrdenada = actual;
+                }
+                else
+                {
+                    Nodo explorador = listaOrdenada;
+                    while (explorador.Siguiente != null && explorador.Siguiente.Dato <= actual.Dato)
+                    {
+                        explorador = explorador.Siguiente;
+                    }
+                    actual.Siguiente = explorador.Siguiente;
+                    explorador.Siguiente = actual;
+                }
+
+                actual = siguiente;
+            }
+
+            _inicio = listaOrdenada;
+
+            // Actualizar referencia _fin al último nodo
+            Nodo? tempFin = _inicio;
+            while (tempFin != null && tempFin.Siguiente != null)
+            {
+                tempFin = tempFin.Siguiente;
+            }
+            _fin = tempFin;
+        }
 
 
 
