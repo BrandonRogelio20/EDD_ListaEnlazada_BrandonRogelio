@@ -140,13 +140,64 @@ while (opcion != 15)
             break;
 
         case 9:
+            Console.Write("Ingresa el valor a buscar (Secuencial): ");
+            if (int.TryParse(Console.ReadLine(), out int valSec))
+            {
+                int posSec = lista.BusquedaSecuencial(valSec);
+                if (posSec != -1)
+                    Console.WriteLine($"Valor encontrado en la posición: {posSec}");
+                else
+                    Console.WriteLine("El valor no se encuentra en la lista.");
+            }
+            else
+            {
+                Console.WriteLine("Entrada inválida.");
+            }
+            break;
         case 10:
+            Console.WriteLine("Nota: La búsqueda mejorada requiere que la lista esté ordenada ascendentemente.");
+            Console.Write("Ingresa el valor a buscar (Mejorada): ");
+            if (int.TryParse(Console.ReadLine(), out int valMej))
+            {
+                int posMej = lista.BusquedaMejorada(valMej);
+                if (posMej != -1)
+                    Console.WriteLine($"Valor encontrado en la posición: {posMej}");
+                else
+                    Console.WriteLine("El valor no se encuentra en la lista (o se detuvo por corte temprano).");
+            }
+            else
+            {
+                Console.WriteLine("Entrada inválida.");
+            }
+            break;
         case 11:
+            Console.Write("Ingresa el valor para buscar todas sus apariciones: ");
+            if (int.TryParse(Console.ReadLine(), out int valTodos))
+            {
+                MiListaEnlazada posiciones = lista.BuscarTodos(valTodos);
+                if (!posiciones.EstaVacia)
+                {
+                    Console.WriteLine($"El valor {valTodos} aparece {posiciones.Cantidad} veces en las posiciones:");
+                    Console.WriteLine(posiciones.ToString());
+                }
+                else
+                {
+                    Console.WriteLine($"El valor {valTodos} no aparece en la lista.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Entrada inválida.");
+            }
+            break;
+
         case 12:
         case 13:
         case 14:
-            Console.WriteLine("Funcionalidad en desarrollo (próximos commits)...");
+            Console.WriteLine("Funcionalidad de ordenamiento en desarrollo (próximo commit)...");
             break;
+
+       
 
         case 15:
             Console.WriteLine("Saliendo del programa...");

@@ -231,5 +231,78 @@ namespace EDD_ListaEnlazada
             }
             return primos;
         }
+        // 11. Búsqueda secuencial tradicional (devuelve la posición base 0 o -1 si no existe)
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    return posicion;
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        // 12. Búsqueda secuencial mejorada (asume lista ordenada; detiene al encontrar un dato mayor)
+        public int BusquedaMejorada(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    return posicion;
+
+                if (actual.Dato > valor)
+                    return -1; // Corte temprano: si ya pasamos el valor, no está más adelante
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        // 13. Buscar todas las apariciones de un valor y devolver sus posiciones en una nueva lista
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    posiciones.Agregar(posicion);
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return posiciones;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
